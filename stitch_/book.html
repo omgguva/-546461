@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600;700;900&amp;family=Work+Sans:wght@400;500;600&amp;family=Newsreader:ital,wght@0,400;0,600;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "outline-variant": "#debfc0",
+                        "primary": "#710520",
+                        "on-tertiary-fixed-variant": "#5e3f35",
+                        "surface": "#fcf9f8",
+                        "secondary-container": "#f0e2ba",
+                        "on-tertiary": "#ffffff",
+                        "secondary-fixed": "#f0e2ba",
+                        "tertiary-fixed-dim": "#e9bdae",
+                        "inverse-surface": "#303030",
+                        "inverse-primary": "#ffb2b7",
+                        "on-primary": "#ffffff",
+                        "surface-bright": "#fcf9f8",
+                        "on-secondary-fixed-variant": "#4f4629",
+                        "tertiary-fixed": "#ffdbcf",
+                        "on-surface-variant": "#574142",
+                        "on-error": "#ffffff",
+                        "on-background": "#1b1c1c",
+                        "primary-fixed": "#ffdadb",
+                        "surface-variant": "#e4e2e1",
+                        "surface-tint": "#a83445",
+                        "on-secondary-fixed": "#221b03",
+                        "background": "#fcf9f8",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "surface-container-highest": "#e4e2e1",
+                        "secondary": "#685e3e",
+                        "surface-container-low": "#f6f3f2",
+                        "outline": "#8a7172",
+                        "on-surface": "#1b1c1c",
+                        "primary-fixed-dim": "#ffb2b7",
+                        "primary-container": "#912235",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#2d150d",
+                        "surface-dim": "#dcd9d9",
+                        "secondary-fixed-dim": "#d4c69f",
+                        "tertiary-container": "#65453b",
+                        "on-secondary-container": "#6e6444",
+                        "on-primary-fixed-variant": "#881b2f",
+                        "on-primary-container": "#ffa6ac",
+                        "tertiary": "#4c2f25",
+                        "surface-container-high": "#eae7e7",
+                        "on-primary-fixed": "#40000d",
+                        "surface-container": "#f0eded",
+                        "on-tertiary-container": "#e0b4a6",
+                        "inverse-on-surface": "#f3f0f0"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Noto Serif TC"],
+                        "headline-xl": ["Noto Serif TC"],
+                        "body-lg": ["Newsreader"],
+                        "label-md": ["Work Sans"],
+                        "body-md": ["Newsreader"],
+                        "headline-lg": ["Noto Serif TC"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "headline-xl": ["48px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+            opacity: 0.05;
+            pointer-events: none;
+        }
+
+        .asanoha-pattern {
+            background-image: radial-gradient(#5d4037 0.5px, transparent 0.5px);
+            background-size: 24px 24px;
+            opacity: 0.03;
+        }
+
+        .hanko-stamp {
+            transform: rotate(-5deg);
+            border: 2px solid #912235;
+            color: #912235;
+            text-transform: uppercase;
+            font-weight: 900;
+            padding: 4px 8px;
+            display: inline-block;
+            background: rgba(145, 34, 53, 0.05);
+            mask-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.5'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='5'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23f)'/%3E%3C/svg%3E");
+        }
+
+        .dotted-leader {
+            border-bottom: 2px dotted #5d4037;
+            flex-grow: 1;
+            margin: 0 8px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body class="bg-[#fcf9f8] text-on-surface selection:bg-primary-fixed selection:text-primary min-h-screen relative">
+    <div class="fixed inset-0 grain-overlay z-50"></div>
+    <!-- TopAppBar -->
+    <header
+        class="bg-[#f5f5dc] dark:bg-stone-900 docked full-width top-0 border-b-2 border-[#5d4037] shadow-[4px_4px_0px_0px_rgba(93,64,55,0.2)] sticky z-40">
+        <div class="flex justify-between items-center w-full px-10 py-6 max-w-screen-2xl mx-auto">
+            <a href="index.html"
+                class="text-3xl font-black text-[#912235] dark:text-red-600 drop-shadow-sm font-headline-xl hover:opacity-80 transition-opacity">赤月食堂</a>
+            <nav
+                class="hidden md:flex items-center gap-8 font-headline-md tracking-tight text-stone-800 dark:text-stone-200">
+                <a class="text-stone-600 dark:text-stone-400 hover:text-[#912235] hover:bg-stone-100/50 dark:hover:bg-stone-800 transition-all active:translate-y-[1px] active:translate-x-[1px] active:shadow-none transition-transform"
+                    href="index.html">首頁</a>
+
+                <a class="text-stone-600 dark:text-stone-400 hover:text-[#912235] hover:bg-stone-100/50 dark:hover:bg-stone-800 transition-all active:translate-y-[1px] active:translate-x-[1px] active:shadow-none transition-transform"
+                    href="menu.html">菜單</a>
+                <a class="text-[#912235] font-bold border-b-2 border-[#912235] pb-1 hover:text-[#912235] hover:bg-stone-100/50 dark:hover:bg-stone-800 transition-all active:translate-y-[1px] active:translate-x-[1px] active:shadow-none transition-transform"
+                    href="book.html">預約訂位</a>
+            </nav>
+            <a href="book.html"
+                class="inline-block bg-[#912235] text-white px-6 py-2 font-headline-md tracking-tighter hover:bg-[#710520] transition-colors border-2 border-[#5d4037] shadow-[2px_2px_0px_0px_rgba(0,0,0,0.1)] active:translate-y-[1px] active:translate-x-[1px] active:shadow-none transition-transform duration-300 hover:-translate-y-0.5">立即訂位</a>
+        </div>
+    </header>
+    <main class="max-w-screen-xl mx-auto px-10 py-16 relative">
+        <div class="absolute inset-0 asanoha-pattern -z-10"></div>
+        <!-- Hero Title Section -->
+        <div class="mb-16 text-center">
+            <div class="inline-block mb-4">
+                <span class="hanko-stamp font-headline-md">御予約</span>
+            </div>
+            <h1 class="font-headline-xl text-headline-xl text-primary mb-4 tracking-tighter">席次預約與便當預購</h1>
+            <p class="font-body-lg text-body-lg text-tertiary max-w-2xl mx-auto">
+                在這座延續昭和溫暖的食堂裡，我們為您保留最舒心的角落。無論是與友共聚的席位，或是帶回一份溫熱的家常便當，請在此填寫您的需求。
+            </p>
+        </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <!-- Left Side: Informational -->
+            <div class="lg:col-span-5 space-y-8">
+                <div
+                    class="bg-[#fcf9f8] border-2 border-[#5d4037] p-8 shadow-[6px_6px_0px_0px_rgba(93,64,55,0.1)] relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <span class="material-symbols-outlined text-6xl">restaurant</span>
+                    </div>
+                    <h2 class="font-headline-lg text-headline-lg text-primary mb-6 flex items-center gap-3">
+                        <span class="material-symbols-outlined">event_seat</span>
+                        用餐須知
+                    </h2>
+                    <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">一、</span>
+                            <span>預約保留 15 分鐘，逾時將自動取消席位。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">二、</span>
+                            <span>便當預購請於取餐前 2 小時完成下單。</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary font-bold">三、</span>
+                            <span>6 人以上團體預約請直接撥打電話聯繫。</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative group">
+                    <div class="absolute -inset-1 bg-primary opacity-10 group-hover:opacity-20 transition-opacity">
+                    </div>
+                    <img alt="Showa-era interior"
+                        class="w-full h-64 object-cover border border-[#5d4037] grayscale-[20%] hover:grayscale-0 transition-all duration-500"
+                        data-alt="Interior of a vintage Japanese shokudo diner with warm wooden furniture, amber lighting, and nostalgic Showa-era decor elements"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAuDq4AEuakrrTxS3Wwn0IRRQbvg2kfgID6E7kiZuvq3xoA5r0WHdTkrLwGf2QUGV-AaYeHojmxL7s1eyWzM2WcKPz5udzOq-KLJnk51IThIxnApCJAlkixdgAUvV_Ss22s3szJkwoi8XCPF25ULoqO3ZffOSxKy1ZLTNsaegP2qqLiny-xElIQoyn5dJBnnpHikIlip9m5Oy7o49bVdlUP1lpFvP_mlQFkkMcPZ63fKJlXasNgzYbB8exWTX09C0rJ6hJVny8XTxg" />
+                </div>
+                <div class="border-2 border-dashed border-[#5d4037]/30 p-6">
+                    <h3 class="font-headline-md text-headline-md text-tertiary mb-2">聯絡我們</h3>
+                    <p class="font-body-md text-body-md flex items-center gap-2 mb-1">
+                        <span class="material-symbols-outlined text-primary">call</span>
+                        02 2962 6238
+                    </p>
+                    <p class="font-body-md text-body-md hover:text-primary transition-colors">
+                        <a href="https://maps.app.goo.gl/X3FLbjDFHm7q7tyP8" target="_blank"
+                            class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-primary">location_on</span>
+                            新北市板橋區中山路二段 318 巷 8 號
+                            <span class="material-symbols-outlined text-sm">open_in_new</span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+            <!-- Right Side: The Form -->
+            <div class="lg:col-span-7">
+                <form
+                    class="bg-white border-2 border-[#5d4037] p-10 shadow-[8px_8px_0px_0px_#5d4037] space-y-8 relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 opacity-5 pointer-events-none translate-x-8 -translate-y-8">
+                        <span class="material-symbols-outlined text-[120px]">history_edu</span>
+                    </div>
+                    <!-- Toggle Section -->
+                    <div class="flex gap-4 mb-8">
+                        <label class="flex-1 cursor-pointer">
+                            <input checked="" class="hidden peer" name="service_type" type="radio" />
+                            <div
+                                class="text-center p-4 border-2 border-[#5d4037] peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-colors font-headline-md">
+                                內用席次預約
+                            </div>
+                        </label>
+                        <label class="flex-1 cursor-pointer">
+                            <input class="hidden peer" name="service_type" type="radio" />
+                            <div
+                                class="text-center p-4 border-2 border-[#5d4037] peer-checked:bg-primary-container peer-checked:text-on-primary-container transition-colors font-headline-md">
+                                便當外帶預購
+                            </div>
+                        </label>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Date -->
+                        <div class="space-y-2">
+                            <label class="font-headline-md text-headline-md text-tertiary flex items-center gap-2">
+                                <span class="material-symbols-outlined">calendar_today</span>
+                                預約日期
+                            </label>
+                            <input
+                                class="w-full bg-[#fcf9f8] border-2 border-[#5d4037] p-3 focus:ring-0 focus:border-primary-container font-body-md"
+                                type="date" />
+                        </div>
+                        <!-- Time -->
+                        <div class="space-y-2">
+                            <label class="font-headline-md text-headline-md text-tertiary flex items-center gap-2">
+                                <span class="material-symbols-outlined">schedule</span>
+                                預約時間
+                            </label>
+                            <select
+                                class="w-full bg-[#fcf9f8] border-2 border-[#5d4037] p-3 focus:ring-0 focus:border-primary-container font-body-md">
+                                <option>11:30</option>
+                                <option>12:30</option>
+                                <option>13:30</option>
+                                <option>17:30</option>
+                                <option>18:30</option>
+                                <option>19:30</option>
+                            </select>
+                        </div>
+                        <!-- Guests -->
+                        <div class="space-y-2">
+                            <label class="font-headline-md text-headline-md text-tertiary flex items-center gap-2">
+                                <span class="material-symbols-outlined">groups</span>
+                                預約人數
+                            </label>
+                            <div class="flex items-center">
+                                <input
+                                    class="w-full bg-[#fcf9f8] border-2 border-[#5d4037] p-3 focus:ring-0 focus:border-primary-container font-body-md"
+                                    max="10" min="1" type="number" value="2" />
+                                <span class="ml-3 font-body-md text-tertiary whitespace-nowrap">位</span>
+                            </div>
+                        </div>
+                        <!-- Name -->
+                        <div class="space-y-2">
+                            <label class="font-headline-md text-headline-md text-tertiary flex items-center gap-2">
+                                <span class="material-symbols-outlined">person</span>
+                                訂位人姓名
+                            </label>
+                            <input
+                                class="w-full bg-[#fcf9f8] border-2 border-[#5d4037] p-3 focus:ring-0 focus:border-primary-container font-body-md"
+                                placeholder="例：佐藤先生" type="text" />
+                        </div>
+                        <!-- Phone -->
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="font-headline-md text-headline-md text-tertiary flex items-center gap-2">
+                                <span class="material-symbols-outlined">call</span>
+                                聯絡電話
+                            </label>
+                            <input
+                                class="w-full bg-[#fcf9f8] border-2 border-[#5d4037] p-3 focus:ring-0 focus:border-primary-container font-body-md"
+                                placeholder="09XX-XXX-XXX" type="tel" />
+                        </div>
+                        <!-- Requests -->
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="font-headline-md text-headline-md text-tertiary flex items-center gap-2">
+                                <span class="material-symbols-outlined">edit_note</span>
+                                特殊需求
+                            </label>
+                            <textarea
+                                class="w-full bg-[#fcf9f8] border-2 border-[#5d4037] p-3 focus:ring-0 focus:border-primary-container font-body-md"
+                                placeholder="例如：過敏食材、慶生安排、便當菜色調整..." rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="pt-6 border-t-2 border-[#5d4037] border-dashed">
+                        <button
+                            class="w-full bg-primary-container text-on-primary-container py-5 font-headline-lg text-headline-lg hover:bg-primary transition-all active:translate-y-[2px] shadow-[4px_4px_0px_0px_#5d4037] flex items-center justify-center gap-4"
+                            type="submit">
+                            確認預約
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                        <p class="text-center mt-4 font-label-md text-label-md text-stone-500 italic">
+                            * 送出後將由專人電話確認，方完成預約程序
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+        <!-- Decorative Elements -->
+        <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-4 opacity-40">
+            <div class="h-1 bg-primary"></div>
+            <div class="h-1 bg-tertiary-container"></div>
+            <div class="h-1 bg-primary"></div>
+            <div class="h-1 bg-tertiary-container"></div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-[#e0d7c6] dark:bg-stone-950 w-full border-t-4 border-[#5d4037] relative">
+        <div class="flex flex-col md:flex-row justify-between items-center px-10 py-12 gap-8 max-w-screen-2xl mx-auto">
+            <div class="flex flex-col gap-2">
+                <div class="text-xl font-bold text-[#912235] font-headline-lg">赤月食堂</div>
+                <div
+                    class="text-[#5d4037] dark:text-stone-400 font-serif text-sm uppercase tracking-widest font-label-md">
+                    © 昭和 43 年 (1968) 赤月食堂 Akatsuki Shokudo. 版權所有。</div>
+            </div>
+            <div class="flex gap-10">
+                <a class="text-stone-700 dark:text-stone-500 font-serif text-sm uppercase tracking-widest hover:underline decoration-dotted underline-offset-4 opacity-80 hover:opacity-100 transition-opacity"
+                    href="#">關於我們</a>
+                <a class="text-stone-700 dark:text-stone-500 font-serif text-sm uppercase tracking-widest hover:underline decoration-dotted underline-offset-4 opacity-80 hover:opacity-100 transition-opacity"
+                    href="#">地點資訊</a>
+                <a class="text-stone-700 dark:text-stone-500 font-serif text-sm uppercase tracking-widest hover:underline decoration-dotted underline-offset-4 opacity-80 hover:opacity-100 transition-opacity"
+                    href="#">聯絡我們</a>
+            </div>
+            <div class="flex gap-4">
+                <span
+                    class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">share</span>
+                <span
+                    class="material-symbols-outlined text-primary cursor-pointer hover:scale-110 transition-transform">thumb_up</span>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
